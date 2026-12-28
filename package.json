@@ -1,0 +1,13 @@
+{
+  "name": "fluxo-qa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Laboratório de dados sintéticos e regressão de estoque",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "test:ui": "node checks/browser.cjs"
+  }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fluxo.QA · Laboratório de regressão</title>
+  <link rel="stylesheet" href="/tema.css">
+  <script type="module" src="/painel.js"></script>
+</head>
+<body>
+  <header>
+    <div class="linha topo">
+      <strong class="marca">
+        <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#67f0d1"/>
+          <path d="m8 17 6 6 13-13m-7 15 7-7" fill="none" stroke="#0c2036" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Fluxo<span>.QA</span>
+      </strong>
+      <nav aria-label="Seções">
+        <button id="regressao" aria-pressed="true">Regressão</button>
+        <button id="casos" aria-pressed="false">Casos de teste</button>
+      </nav>
+      <small class="local">● &nbsp; Ambiente local</small>
+      <button id="tema">Tema claro</button>
+    </div>
+  </header>
+  <main>
+    <section id="suite">
+      <div class="linha titulo">
+        <div>
+          <small>ESTOQUE &nbsp; / &nbsp; REGRESSÃO</small>
+          <h1>Reserva de produtos</h1>
+          <p>Compare duas versões da mesma regra de negócio com dados sintéticos.</p>
+        </div>
+        <button id="comparar" class="primario">▶ &nbsp; Comparar versões</button>
+      </div>
+      <div id="placar" class="dupla"></div>
+      <article>
+        <div class="linha barra">
+          <h2>Evidências</h2>
+          <select id="historico" aria-label="Execução"></select>
+          <button id="relatorio">Baixar JSON</button>
+        </div>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Teste</th><th>Produto</th><th>Qtd.</th><th>Esperado</th><th>Recebido</th><th>Resultado</th></tr></thead>
+            <tbody id="provas"></tbody>
+          </table>
+        </div>
+      </article>
+      <aside>Regra: a quantidade deve ser inteira, positiva e menor ou igual ao saldo. Cada teste começa com o estoque original.</aside>
+    </section>
+    <section hidden id="bancada">
+      <div class="linha titulo">
+        <div><small>ESTOQUE &nbsp; / &nbsp; CASOS DE TESTE</small>
+          <h1>Dados sintéticos</h1><p>Monte uma amostra sem repetição com produtos fictícios.</p>
+        </div>
+        <button id="catalogo">Catálogo JSON</button>
+        <button id="postman">Catálogo Postman</button>
+      </div>
+      <div class="dupla">
+        <article class="bloco">
+          <h2>Gerar massa</h2>
+          <label>Cenário<select id="cenario"></select></label>
+          <label>Quantidade · 0 para todos<input id="quantidade" type="number" min="0" value="0"></label>
+          <div class="linha">
+            <button id="gerar" class="primario">Gerar massa</button>
+            <button id="editar">Editar</button><button id="excluir">Excluir</button>
+          </div>
+        </article>
+        <article class="bloco">
+          <h2 id="modo">Novo cenário</h2>
+          <label>Nome fictício<input id="nome" maxlength="48" placeholder="Ex.: Itens para reposição"></label>
+          <label>Consulta de leitura<textarea id="sql" rows="2" spellcheck="false">SELECT * FROM produtos WHERE estoque &lt; minimo</textarea></label>
+          <div class="linha">
+            <button id="prever">Testar consulta</button>
+            <button id="salvar" class="primario">Salvar</button>
+            <button id="cancelar" hidden>Cancelar</button>
+          </div>
+        </article>
+      </div>
+      <article>
+        <div class="linha barra">
+          <h2 id="resultado">Amostras</h2>
+          <select id="amostras" aria-label="Histórico de gerações"></select>
+          <button id="csv">CSV</button><button id="colecao">Postman</button>
+          <button id="remover">Remover</button>
+        </div>
+        <div class="rolagem">
+          <table><thead><tr><th>Produto</th><th>Categoria</th><th>Estoque</th><th>Mínimo</th></tr></thead>
+          <tbody id="itens"></tbody></table>
+        </div>
+      </article>
+      <aside>Filtros: compare estoque com um número de 0 a 999 ou com minimo. Para categorias use, por exemplo, WHERE categoria = 'jardim'.</aside>
+    </section>
+    <p id="aviso" role="status"></p>
+    <footer>Fluxo.QA &nbsp; / &nbsp; Laboratório local · Os dados da sessão são descartados ao recarregar.</footer>
+  </main>
+</body>
+</html>

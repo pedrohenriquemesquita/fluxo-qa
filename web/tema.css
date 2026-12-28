@@ -1,0 +1,77 @@
+* { box-sizing: border-box; }
+body {
+  color-scheme: dark;
+  --fundo:#080f1d; --bloco:#101c30; --linha:#24354c; --cor:#f3f7ff;
+  --suave:#a6b9d1; --verde:#62e5c5; --rosa:#ff92a2; --pista:#17273d;
+  margin:0; background:var(--fundo); color:var(--cor);
+  font:15px/1.5 "Segoe UI", Arial, sans-serif;
+}
+body.claro {
+  color-scheme:light;
+  --fundo:#f3f7fc; --bloco:white; --linha:#d6dfeb; --cor:#13243d;
+  --suave:#465871; --verde:#006e5b; --rosa:#b62643; --pista:#edf2fa;
+}
+main,.topo { width:min(1100px, 92%); margin:auto; }
+.linha { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+header { background:var(--bloco); border-bottom:1px solid var(--linha); }
+.topo { min-height:74px; padding:12px 0; }
+.marca { display:flex; align-items:center; font-size:23px; letter-spacing:-.9px; margin-right:34px; }
+.marca span,small { color:var(--verde); }
+svg { margin-right:10px; }
+nav { display:flex; gap:6px; }
+nav button { border-color:transparent; background:none; color:var(--suave); }
+nav [aria-pressed=true] { color:var(--verde); background:var(--pista); }
+.local { margin-left:auto; margin-right:14px; }
+button,input,select,textarea {
+  font:inherit; font-size:14px; color:var(--cor); background:var(--pista);
+  border:1px solid var(--linha); padding:10px 14px; border-radius:9px; max-width:100%;
+}
+button { cursor:pointer; font-weight:600; }
+button:hover:not(:disabled),:focus-visible { outline:2px solid var(--verde); outline-offset:2px; }
+button:disabled,select:disabled { opacity:.46; cursor:default; }
+.primario { background:#65e9c8; color:#082e2c; border-color:transparent; padding-inline:19px; }
+.titulo { margin:36px 0 26px; }
+.titulo div,.barra h2,.resumo h2 { margin-right:auto; }
+.titulo small { font-size:11px; font-weight:700; letter-spacing:2px; }
+h1 { font-size:clamp(28px,4vw,38px); letter-spacing:-1.3px; margin:4px 0; line-height:1.28; }
+p { margin:6px 0; color:var(--suave); }
+h2 { font-size:18px; margin:0; letter-spacing:-.35px; }
+.dupla { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-bottom:22px; }
+article { border:1px solid var(--linha); background:var(--bloco); border-radius:16px; overflow:hidden; }
+.bloco,.resumo { padding:22px 24px; }
+.resumo { background:linear-gradient(115deg,var(--bloco),var(--pista)); }
+.contagem { align-items:baseline; margin:12px 0 14px; color:var(--suave); font-size:14px; }
+.contagem strong { color:var(--cor); font-size:38px; letter-spacing:-1.6px; line-height:1.25; }
+.barras { display:flex; gap:5px; }
+.barras div { height:7px; flex:1; border-radius:4px; }
+.passou { background:var(--verde); }
+.erro { background:var(--rosa); }
+.falha,.ok { display:inline-block; padding:4px 10px; border-radius:20px; font-size:13px; font-weight:600; }
+.falha,.destaque { background:#e7527116; }
+.falha,#aviso { color:var(--rosa); }
+.ok { background:#24c59817; color:var(--verde); }
+.barra { padding:16px 22px; }
+.rolagem { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; text-align:left; white-space:nowrap; font-size:14px; }
+td,th { padding:10px 22px; border-top:1px solid var(--linha); }
+th { background:var(--pista); color:var(--suave); font-size:11px; text-transform:uppercase; letter-spacing:1px; }
+td:first-child { font-weight:600; }
+td:nth-child(2) { font:13px monospace; color:var(--suave); }
+label { display:block; color:var(--suave); margin:14px 0; font-size:14px; }
+label :is(input,select,textarea) { width:100%; display:block; margin-top:4px; }
+textarea { resize:vertical; font-family:monospace; }
+aside,footer { color:var(--suave); font-size:13px; margin:18px 0; }
+footer { border-top:1px solid var(--linha); padding:18px 0; }
+#aviso:not(:empty) { position:sticky; bottom:10px; background:var(--bloco); border:1px solid; border-radius:10px; padding:14px; }
+@media (max-width:780px) {
+  .dupla { grid-template-columns:100%; gap:12px; }
+  .local { display:none; }
+  nav { order:3; width:100%; }
+  .marca { margin-right:auto; }
+  .titulo { margin:24px 0 16px; }
+  .bloco,.resumo,.barra { padding:16px; }
+  .barra h2 { width:100%; }
+  td,th { padding:10px 14px; }
+  .linha { gap:8px; }
+  button,select { padding:9px; }
+}
