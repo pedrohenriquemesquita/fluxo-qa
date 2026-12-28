@@ -1,0 +1,16 @@
+*
+!/.gitignore
+!/README.md
+!/package.json
+!/laboratorio.js
+!/server.js
+!/preview.png
+!/web/
+!/web/tema.css
+!/web/index.html
+!/web/painel.js
+!/web/formatos.js
+!/checks/
+!/checks/browser.cjs
+!/test/
+!/test/laboratorio.test.js
